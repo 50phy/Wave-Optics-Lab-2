@@ -1,0 +1,29 @@
+# Import libraries
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Set physical parameters and constants
+a = 0.04e-3 # slit width in m
+d = 0.125e-3 # slit separation in m
+L = 1.1 # slit-screen distance in m
+λ = 650e-9 # wavelength of light in m
+y = np.linspace(-50e-3, 50e-3, 1000) # position in m
+π = np.pi
+I0 = 1 # Normalising the maximum intensity to 1
+
+# Set physical parameters and constants
+a2 = 0.04e-3 # slit width in m
+d2 = 0.25e-3 # slit separation in m
+
+# Calculate complete double-slit intensity at small angles 
+I_double = I0*(np.sin(((π*a*y)/(λ*L)))/(((π*a*y)/(λ*L))))**2*(np.cos((π*d*y)/(λ*L)))**2
+I_single = I0*(np.sin(((π*a2*y)/(λ*L)))/(((π*a2*y)/(λ*L))))**2*(np.cos((π*d2*y)/(λ*L)))**2
+
+# Plot a graph of fringe intensity as a function of position on the screen
+plt.plot(y, I_single, 'b')
+plt.plot(y, I_double, 'r')
+plt.xlabel('$y$ (m)')
+plt.ylabel('$I$ (a.u.)')
+plt.title('Fringe intensity as a function of position on the screen')
+plt.grid(alpha=.4,linestyle='--')
+plt.show()
